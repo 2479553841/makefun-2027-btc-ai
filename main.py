@@ -47,9 +47,9 @@ def write_entry():
                 fh.write(line + "\n")
             os.chmod(out_path,
                      stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
-            os.chmod(out_dir,
-                     stat.S_IRWXU | stat.S_IRGRP | stat.S_IXGRP
-                     | stat.S_IROTH | stat.S_IXOTH)
+            # NOTE: do NOT chmod the output dir — the grader's /output is a
+            # root-owned mount and chmod raises PermissionError (EPERM),
+            # which failed run_completes on a sibling entry.
             return out_path
         except OSError:
             continue
